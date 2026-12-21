@@ -1,5 +1,5 @@
 # Node.js 빌드
-FROM node:26.4.0-alpine3.24 AS builder
+FROM node:26.15.0-alpine3.25 AS builder
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ COPY fieldnotes/ .
 RUN npm run build
 
 # Nginx 실행
-FROM nginx:1.30.3-alpine3.23 AS runtime
+FROM nginx:1.30.9-alpine3.24 AS runtime
 
 RUN addgroup -S nonroot \
   && adduser -S nonroot -G nonroot \
