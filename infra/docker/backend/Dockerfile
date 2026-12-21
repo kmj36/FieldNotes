@@ -1,5 +1,5 @@
 # golang 빌드
-FROM golang:1.26.4-alpine3.23 AS builder
+FROM golang:1.26.12-alpine3.25 AS builder
 
 WORKDIR /app
 
@@ -7,7 +7,7 @@ COPY backend/ .
 RUN go build -o bin/fieldnotes_v1_0_0 ./cmd/api/main.go
 
 # backend 실행
-FROM alpine:3.23.5 AS runtime
+FROM alpine:3.25.1 AS runtime
 WORKDIR /app
 
 RUN apk add --no-cache tzdata \
